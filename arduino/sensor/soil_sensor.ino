@@ -63,7 +63,6 @@ bool postReading(int raw) {
   client.println("POST /rest/v1/readings HTTP/1.1");
   client.print("Host: ");          client.println(SUPABASE_HOST);
   client.print("apikey: ");        client.println(SUPABASE_KEY);
-  client.print("Authorization: Bearer "); client.println(SUPABASE_KEY);
   client.println("Content-Type: application/json");
   client.println("Prefer: return=minimal");
   client.print("Content-Length: "); client.println(body.length());

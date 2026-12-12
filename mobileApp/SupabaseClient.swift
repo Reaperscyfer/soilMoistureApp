@@ -37,8 +37,7 @@ struct SupabaseClient {
         components.queryItems = query
 
         var request = URLRequest(url: components.url!)
-        request.setValue(Config.anonKey, forHTTPHeaderField: "apikey")
-        request.setValue("Bearer \(Config.anonKey)", forHTTPHeaderField: "Authorization")
+        request.setValue(Config.publishableKey, forHTTPHeaderField: "apikey")
 
         let (data, response) = try await URLSession.shared.data(for: request)
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
